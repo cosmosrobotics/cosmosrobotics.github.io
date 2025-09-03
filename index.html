@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frio AI — Cold Chain Automation</title>
+  <meta name="description" content="Frio AI automates freezer and cold-room operations for factories with rugged IoT sensors, edge gateways, and AI‑driven controls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f8fafc;         /* slate-50 */
+      --panel: #ffffff;       /* white */
+      --ink: #0f172a;         /* slate-900 */
+      --muted: #64748b;       /* slate-500/600 */
+      --line: #e2e8f0;        /* slate-200 */
+      --brand: #0891b2;       /* cyan-700 */
+      --brand-2: #06b6d4;     /* cyan-600 */
+      --brand-3: #cffafe;     /* cyan-100 */
+      --good: #059669;        /* emerald-600 */
+      --bad: #e11d48;         /* rose-600 */
+      --shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1180px;margin:0 auto;padding:0 24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.1rem;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;transition:.2s;}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:var(--brand-2);border-color:var(--brand-2);color:#fff;box-shadow:var(--shadow)}
+    .btn.outline{background:transparent}
+    .badge{display:inline-flex;align-items:center;gap:.4rem;background:#ecfeff;color:#0369a1;border:1px solid #bae6fd;border-radius:999px;padding:.25rem .6rem;font-size:.8rem;font-weight:600}
+    header.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    header .row{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:.6rem}
+    .logo{height:36px;width:36px;border-radius:12px;background:var(--brand-2);color:#fff;display:grid;place-content:center;font-weight:800}
+    nav a{font-size:.95rem;color:#0f172a99;padding:.5rem;border-radius:10px}
+    nav a:hover{color:#0f172a;background:#00000006}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden}
+    .blur-a,.blur-b{position:absolute;filter:blur(80px);opacity:.45}
+    .blur-a{right:-80px;top:-80px;width:260px;height:260px;background:#a5f3fc}
+    .blur-b{left:-80px;bottom:-80px;width:260px;height:260px;background:#bfdbfe}
+    .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:72px 0 20px}
+    .hero h1{font-size:40px;line-height:1.1;margin:.4rem 0}
+    .hero p.lede{font-size:18px;color:var(--muted);max-width:60ch}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .kpi{background:#f1f5f9;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+    .kpi .v{font-size:24px;font-weight:700}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,23,.06)}
+    .card .card-h{padding:18px 18px 0}
+    .card .card-b{padding:18px}
+    .spark{height:112px;border-radius:10px;background:linear-gradient(135deg,#ecfeff,#dbeafe);display:grid;place-content:center;color:#64748b;font-size:12px}
+
+    /* Sections */
+    section{padding:56px 0}
+    h2{font-size:28px;margin:0 0 8px}
+    p.sub{color:var(--muted);margin:0 0 10px}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:10px 14px}
+    .feature .title{display:flex;align-items:center;gap:.6rem;font-weight:600}
+    .feature p{color:var(--muted);font-size:14px;margin:.4rem 0 0}
+    .icon{height:18px;width:18px;color:var(--brand)}
+
+    /* How */
+    .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+    .steps{list-style:none;padding:0;margin:16px 0}
+    .steps li{display:flex;gap:12px;margin-bottom:14px}
+    .dot{height:32px;width:32px;border-radius:999px;background:var(--brand-2);color:#fff;display:grid;place-content:center;font-weight:700}
+
+    /* Tabs */
+    .tabs{margin-top:18px}
+    .tab-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .tab-buttons button{border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:.45rem .8rem;font-weight:600;color:#0f172a99;cursor:pointer}
+    .tab-buttons button.active{background:#e6fffb;border-color:#99f6e4;color:#115e59}
+    .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .pill{background:#f1f5f9;border:1px solid var(--line);border-radius:999px;text-align:center;padding:.6rem;font-weight:600;font-size:.9rem}
+
+    /* ROI */
+    .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+    .inputs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{display:block;font-size:12px;color:#64748b;margin-bottom:6px}
+    input, textarea{width:100%;padding:.75rem .8rem;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit}
+    .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .metric{background:#f1f5f9;border:1px solid var(--line);border-radius:14px;padding:14px}
+    .metric .k{font-size:12px;color:#64748b}
+    .metric .v{font-size:22px;font-weight:700}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .pricing .price{font-size:28px;font-weight:700}
+    .most{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+
+    /* Testimonials */
+    .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .quote p{margin:0;color:#0f172a}
+    .quote .by{margin-top:10px;font-size:13px;color:var(--muted)}
+
+    /* FAQ */
+    details{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Footer */
+    footer{border-top:1px solid var(--line);background:#fff}
+    .fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
+    .fcols ul{list-style:none;margin:10px 0 0;padding:0}
+    .fcols li{color:var(--muted);margin:8px 0}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .grid, .cols, .grid2{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr 1fr}
+      .pricing{grid-template-columns:1fr}
+      .quotes{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr 1fr 1fr}
+      .fcols{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 620px){
+      nav{display:none}
+      .features{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <header class="nav">
+    <div class="container row">
+      <div class="brand">
+        <div class="logo">F</div>
+        <strong>Frio AI</strong>
+        <span class="badge" style="margin-left:6px">Industrial IoT</span>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#roi">ROI</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:10px">
+        <button class="btn outline" onclick="scrollToId('docs')">Docs</button>
+        <button class="btn primary" onclick="scrollToId('contact')">Book a demo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="blur-a" aria-hidden></div>
+    <div class="blur-b" aria-hidden></div>
+    <div class="container grid">
+      <div>
+        <span class="badge"><span>🏭</span> Cold‑chain automation for factories</span>
+        <h1>Automate freezer management. <span style="color:var(--brand)">Cut spoilage, save energy, pass audits.</span></h1>
+        <p class="lede">Frio AI deploys rugged IoT sensors, edge gateways, and an AI‑driven control platform to monitor and optimize blast freezers, cold rooms, and refrigerated warehouses—end to end.</p>
+        <div style="display:flex;gap:12px;margin:16px 0 8px">
+          <button class="btn primary" onclick="scrollToId('contact')">Start pilot</button>
+          <button class="btn outline" onclick="alert('Coming soon: one‑pager PDF')">Download one‑pager</button>
+        </div>
+        <div style="display:flex;gap:24px;color:#64748b;font-size:14px;margin-top:8px">
+          <span>🛡️ HACCP‑ready</span>
+          <span>⚡ Demand response</span>
+          <span>🔧 Predictive maintenance</span>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-h"><h3 style="display:flex;align-items:center;gap:8px;margin:0 0 8px"><span>❄️</span> Live Cold Chain Overview</h3></div>
+          <div class="card-b">
+            <div class="kpis">
+              <div class="kpi"><div class="v" id="kpiFreezers">28</div><div class="k">Freezers</div></div>
+              <div class="kpi"><div class="v" id="kpiAlarms">2</div><div class="k">Alarms</div></div>
+              <div class="kpi"><div class="v" id="kpiUptime">99.97%</div><div class="k">Uptime</div></div>
+            </div>
+            <div style="margin-top:12px" class="card spark">
+              <canvas id="tempChart" width="500" height="110" aria-label="Temperature (last 24h)"></canvas>
+            </div>
+            <div class="grid4" style="margin-top:12px">
+              <div class="metric"><div class="k">Door cycles</div><div class="v" id="kpiDoor">-18% vs last week</div></div>
+              <div class="metric"><div class="k">Energy index</div><div class="v" id="kpiEnergy">+9% efficient</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof -->
+  <section>
+    <div class="container" style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;opacity:.8">
+      <span class="pill" style="border-radius:10px">Food Processing</span>
+      <span class="pill" style="border-radius:10px">3PL Cold Storage</span>
+      <span class="pill" style="border-radius:10px">Pharma</span>
+      <span class="pill" style="border-radius:10px">Beverage</span>
+      <span class="pill" style="border-radius:10px">Quick‑Serve</span>
+      <span class="pill" style="border-radius:10px">Biotech</span>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" style="background:#fff">
+    <div class="container">
+      <h2>Built for industrial cold chain</h2>
+      <p class="sub">From freezers to facility—real‑time monitoring, control, and compliance out of the box.</p>
+      <div class="features">
+        <div class="card feature"><div class="title">❄️ Continuous temperature + humidity</div><p>Sub‑zero rated sensors (–40° to 80°) with calibrated, NIST‑traceable accuracy and automated calibration reminders.</p></div>
+        <div class="card feature"><div class="title">⏰ Smart alarms & workflows</div><p>Door left open? Coil icing? Get on‑call alerts with runbooks, SLA timers, and auto‑escalation to facilities or vendors.</p></div>
+        <div class="card feature"><div class="title">⚡ Energy optimization</div><p>AI schedules defrost, staggers compressors, and participates in demand response while keeping product safe.</p></div>
+        <div class="card feature"><div class="title">🧠 Edge control + failsafe</div><p>Rugged gateways with LTE failover keep rules running locally. If cloud drops, safety rules still execute.</p></div>
+        <div class="card feature"><div class="title">🛡️ HACCP & audit trails</div><p>Automatic logs, reports, and signatures. One‑click export for inspectors and customers.</p></div>
+        <div class="card feature"><div class="title">🔌 Industrial integrations</div><p>OPC‑UA, Modbus/RTU‑TCP, BACnet/IP, MQTT. Connect PLCs, BMS, and existing SCADA without forklift upgrades.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="container cols">
+      <div>
+        <h2>From sensor to insight in minutes</h2>
+        <p class="sub">Zero‑touch provisioning with Frio OS and QR onboarding. Your teams get value on day one.</p>
+        <ul class="steps">
+          <li><div class="dot">1</div><div><strong>Install</strong><br><span class="sub">Place sensors and clip gateways. LTE + PoE power options, –20°F ready.</span></div></li>
+          <li><div class="dot">2</div><div><strong>Connect</strong><br><span class="sub">Auto‑discovery pairs sensors with assets (freezer, room, dock).</span></div></li>
+          <li><div class="dot">3</div><div><strong>Verify</strong><br><span class="sub">Run built‑in validation (ice‑probe, door‑cycle, pull‑down test).</span></div></li>
+          <li><div class="dot">4</div><div><strong>Automate</strong><br><span class="sub">Enable recipes: alarm rules, defrost scheduling, vendor notifications, reports.</span></div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3 style="margin:0">Reference architecture</h3></div>
+        <div class="card-b">
+          <div class="badges">
+            <div class="card" style="padding:10px">
+              <strong>📡 Sensors</strong>
+              <ul style="margin:8px 0 0 18px;color:var(--muted);font-size:14px">
+                <li>Temp / humidity / door</li>
+                <li>Vibration / compressor health</li>
+                <li>Ammonia / CO₂ leak</li>
+              </ul>
+            </div>
+            <div class="card" style="padding:10px">
+              <strong>🖧 Edge</strong>
+              <ul style="margin:8px 0 0 18px;color:var(--muted);font-size:14px">
+                <li>Frio OS gateway</li>
+                <li>OPC‑UA / Modbus drivers</li>
+                <li>Local rules engine</li>
+              </ul>
+            </div>
+            <div class="card" style="padding:10px">
+              <strong>☁️ Cloud</strong>
+              <ul style="margin:8px 0 0 18px;color:var(--muted);font-size:14px">
+                <li>Realtime dashboards</li>
+                <li>Alarms & workflows</li>
+                <li>Compliance reports</li>
+              </ul>
+            </div>
+          </div>
+          <p class="sub" style="margin-top:10px">* Works alongside existing PLC/SCADA; no forklift upgrades required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations -->
+  <section id="integrations" style="background:#fff">
+    <div class="container">
+      <h2>Plays nicely with your stack</h2>
+      <p class="sub">Drop‑in adapters for common industrial protocols and IT systems.</p>
+      <div class="tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="t1">Protocols</button>
+          <button class="tab-btn" data-tab="t2">IT / Cloud</button>
+          <button class="tab-btn" data-tab="t3">Security</button>
+        </div>
+        <div class="tab-body" id="t1">
+          <div class="badges">
+            <div class="pill">OPC‑UA</div>
+            <div class="pill">Modbus RTU/TCP</div>
+            <div class="pill">BACnet/IP</div>
+            <div class="pill">MQTT</div>
+            <div class="pill">REST</div>
+            <div class="pill">Webhooks</div>
+          </div>
+        </div>
+        <div class="tab-body" id="t2" style="display:none">
+          <div class="badges">
+            <div class="pill">AWS / Azure</div>
+            <div class="pill">S3 Reports</div>
+            <div class="pill">Snowflake</div>
+            <div class="pill">TimescaleDB</div>
+            <div class="pill">Grafana</div>
+            <div class="pill">PagerDuty</div>
+          </div>
+        </div>
+        <div class="tab-body" id="t3" style="display:none">
+          <div class="badges">
+            <div class="pill">SAML / SSO</div>
+            <div class="pill">RBAC</div>
+            <div class="pill">Audit Logs</div>
+            <div class="pill">TLS 1.3</div>
+            <div class="pill">At‑rest encryption</div>
+            <div class="pill">SOC 2 roadmap</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI -->
+  <section id="roi">
+    <div class="container grid2">
+      <div>
+        <h2>Make spoilage & energy pay for the pilot</h2>
+        <p class="sub">Estimate savings from fewer temperature excursions and smarter energy scheduling.</p>
+        <div class="inputs">
+          <div>
+            <label>Sites</label>
+            <input type="number" id="sites" value="3">
+          </div>
+          <div>
+            <label>Avg spoilage cost / incident ($)</label>
+            <input type="number" id="spoilageCost" value="12000">
+          </div>
+          <div>
+            <label>Incidents per year</label>
+            <input type="number" id="incidents" value="2">
+          </div>
+          <div>
+            <label>Annual energy spend ($)</label>
+            <input type="number" id="energy" value="250000">
+          </div>
+          <div style="grid-column:1/-1">
+            <label>Target energy savings (%)</label>
+            <input type="number" id="energyPct" value="12">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3 style="margin:0">Estimated annual impact</h3></div>
+        <div class="card-b">
+          <div class="grid4">
+            <div class="metric"><div class="k">Spoilage avoided</div><div class="v" id="mSpoilage">$0</div></div>
+            <div class="metric"><div class="k">Energy savings</div><div class="v" id="mEnergy">$0</div></div>
+            <div class="metric"><div class="k">Platform + sensors</div><div class="v" id="mCost">-$0</div></div>
+            <div class="metric"><div class="k">Net first‑year impact</div><div class="v" id="mNet">$0</div></div>
+          </div>
+          <p class="sub" style="margin-top:10px">Assumptions are illustrative; we’ll calibrate to your data during a pilot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" style="background:#fff">
+    <div class="container">
+      <h2>Simple, scalable pricing</h2>
+      <p class="sub">Start with a single site, scale to your entire network.</p>
+      <div class="pricing">
+        <div class="card" style="padding:16px">
+          <h3>Pilot</h3>
+          <div class="price">$399/site/mo</div>
+          <ul style="color:var(--muted)">
+            <li>Up to 10 sensors</li>
+            <li>1 gateway</li>
+            <li>Email/SMS alerts</li>
+            <li>HACCP reports</li>
+          </ul>
+          <button class="btn primary" style="width:100%;margin-top:10px" onclick="scrollToId('contact')">Choose Pilot</button>
+        </div>
+        <div class="card most" style="padding:16px">
+          <h3>Operations</h3>
+          <div class="price">$799/site/mo</div>
+          <ul style="color:#e6fffa">
+            <li>Unlimited sensors</li>
+            <li>Advanced workflows</li>
+            <li>SSO + RBAC</li>
+            <li>24/7 support</li>
+          </ul>
+          <button class="btn" style="width:100%;margin-top:10px;background:#fff;color:#0f172a" onclick="scrollToId('contact')">Choose Operations</button>
+        </div>
+        <div class="card" style="padding:16px">
+          <h3>Enterprise</h3>
+          <div class="price">Custom</div>
+          <ul style="color:var(--muted)">
+            <li>SLA + on‑prem edge</li>
+            <li>Vendor API</li>
+            <li>SOC2 assistance</li>
+            <li>White‑glove rollout</li>
+          </ul>
+          <button class="btn primary" style="width:100%;margin-top:10px" onclick="scrollToId('contact')">Talk to sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="container quotes">
+      <div class="card quote" style="padding:16px">
+        <p>“We caught three door‑left‑open events in the first week. Frio paid for itself immediately.”</p>
+        <div class="by">Ops Director, 3PL Cold Storage</div>
+      </div>
+      <div class="card quote" style="padding:16px">
+        <p>“The HACCP reports saved hours per audit and kept our pharma clients happy.”</p>
+        <div class="by">Plant Manager, Pharma</div>
+      </div>
+      <div class="card quote" style="padding:16px">
+        <p>“Defrost scheduling cut our peak load charges without risking product quality.”</p>
+        <div class="by">Facilities Lead, Beverage</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="background:#fff">
+    <div class="container grid2">
+      <div>
+        <h2>Ready to automate your cold chain?</h2>
+        <p class="sub">Tell us about your sites. We’ll propose a 30‑day pilot tailored to your operations.</p>
+        <div class="badges" style="grid-template-columns:repeat(2,1fr);margin-top:14px">
+          <div class="pill">⚡ 30‑minute install</div>
+          <div class="pill">🕑 24/7 monitoring</div>
+          <div class="pill">🛡️ Compliance‑ready</div>
+          <div class="pill">🔌 Energy savings</div>
+        </div>
+      </div>
+      <div class="card" style="padding:16px">
+        <h3 style="margin-top:0">Book a demo</h3>
+        <form id="demoForm">
+          <div class="inputs" style="grid-template-columns:1fr">
+            <div><label>Name</label><input required placeholder="Jane Doe" name="name"></div>
+            <div><label>Work email</label><input required type="email" placeholder="jane@factory.com" name="email"></div>
+            <div><label>Company</label><input placeholder="Acme Cold Storage" name="company"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div><label># of sites</label><input type="number" min="1" value="1" name="sites"></div>
+              <div><label>Primary product</label><input placeholder="e.g., poultry" name="product"></div>
+            </div>
+            <div><label>What problems should we solve first?</label><textarea rows="4" name="notes" placeholder="Alarms during loading, coil icing on Freezer 7, manual HACCP logs..."></textarea></div>
+            <button class="btn primary" type="submit">Submit</button>
+            <div class="sub">By submitting, you agree to our privacy policy.</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container" style="max-width:860px">
+      <h2 style="text-align:center">FAQ</h2>
+      <details>
+        <summary>Will Frio work with our existing PLC/SCADA?</summary>
+        <div class="sub">Yes. We connect over OPC‑UA, Modbus, or BACnet and can mirror data to your historians while adding AI‑driven workflows and compliance reporting.</div>
+      </details>
+      <details>
+        <summary>What if we lose internet?</summary>
+        <div class="sub">Edge gateways keep critical automations running locally with LTE failover for alarms. When connectivity returns, all data backfills automatically.</div>
+      </details>
+      <details>
+        <summary>How do you handle audits?</summary>
+        <div class="sub">We generate HACCP‑ready reports with signatures, calibration logs, and event timelines. Export to PDF/CSV in seconds.</div>
+      </details>
+      <details>
+        <summary>What’s the rollout effort for a pilot?</summary>
+        <div class="sub">Typical pilots take 30 days end‑to‑end: week 1 site survey and install, weeks 2‑3 tuning and training, week 4 verification and ROI review.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="padding:24px 0">
+      <div class="fcols">
+        <div>
+          <div class="brand"><div class="logo">F</div><strong>Frio AI</strong></div>
+          <p class="sub" style="margin:10px 0 0">Automation for industrial cold chain: fewer losses, lower energy, audit‑ready.</p>
+        </div>
+        <div>
+          <strong>Product</strong>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#integrations">Integrations</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#roi">ROI</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Company</strong>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Compliance</strong>
+          <ul>
+            <li>HACCP</li>
+            <li>GxP</li>
+            <li>SOC 2 (roadmap)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub" style="margin-top:12px">© <span id="year"></span> Frio AI. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    }
+
+    // Simple sparkline-like chart without libs
+    (function drawChart(){
+      const c = document.getElementById('tempChart');
+      if(!c) return; const ctx = c.getContext('2d');
+      const w = c.width, h = c.height; ctx.clearRect(0,0,w,h);
+      // Fake temperature series in °F over 24h hovering around -10 to 10
+      const n=48, data=[]; for(let i=0;i<n;i++){ data.push(-5 + Math.sin(i/6)*3 + (Math.random()-0.5)*1.8); }
+      const min=Math.min(...data)-2, max=Math.max(...data)+2;
+      // Axes baseline at 0°F
+      const y0 = h - (0-min)/(max-min)*h;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(0,y0); ctx.lineTo(w,y0); ctx.stroke(); ctx.setLineDash([]);
+      // Line
+      ctx.beginPath(); ctx.strokeStyle = '#0891b2'; ctx.lineWidth=2;
+      for(let i=0;i<n;i++){
+        const x = i/(n-1)*w; const y = h - (data[i]-min)/(max-min)*h;
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+      // Label
+      ctx.fillStyle = '#334155'; ctx.font = '12px Inter, sans-serif';
+      ctx.fillText('Temperature (last 24h)', 10, 16);
+    })();
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const id = btn.dataset.tab;
+        document.querySelectorAll('.tab-body').forEach(p=>p.style.display='none');
+        document.getElementById(id).style.display='block';
+      });
+    });
+
+    // ROI calculator
+    function fmtUSD(n){
+      return n.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0});
+    }
+    function calc(){
+      const sites = +document.getElementById('sites').value||0;
+      const spoilage = +document.getElementById('spoilageCost').value||0;
+      const incidents = +document.getElementById('incidents').value||0;
+      const energy = +document.getElementById('energy').value||0;
+      const energyPct = +document.getElementById('energyPct').value||0;
+      const spoilageSavings = incidents * spoilage * 0.6; // assume 60% reduction
+      const energySavings = energy * (energyPct/100);
+      const platformCost = 399 * sites * 12; // $399/site/month
+      const sensorsCost = 250 * sites * 10;  // example: 10 sensors/site
+      const net = spoilageSavings + energySavings - (platformCost + sensorsCost);
+      document.getElementById('mSpoilage').textContent = fmtUSD(spoilageSavings);
+      document.getElementById('mEnergy').textContent   = fmtUSD(energySavings);
+      document.getElementById('mCost').textContent     = '-' + fmtUSD(platformCost + sensorsCost);
+      const el = document.getElementById('mNet');
+      el.textContent = (net>=0?'+':'-') + fmtUSD(Math.abs(net));
+      el.style.color = net>=0 ? 'var(--good)' : 'var(--bad)';
+    }
+    ['sites','spoilageCost','incidents','energy','energyPct'].forEach(id=>{
+      document.getElementById(id).addEventListener('input', calc);
+    });
+    calc();
+
+    // Demo form (client-side only demo)
+    document.getElementById('demoForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      console.log('Demo form submission:', data);
+      alert('Thanks! We\'ll reach out to schedule your demo. (Check console for payload)');
+      e.target.reset();
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
